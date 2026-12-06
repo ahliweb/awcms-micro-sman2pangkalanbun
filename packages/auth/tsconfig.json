@@ -9,6 +9,7 @@
 		"noUncheckedIndexedAccess": true,
 		"noImplicitOverride": true,
 		"skipLibCheck": true,
+		"types": ["node"],
 		"esModuleInterop": true,
 		"isolatedModules": true,
 		"verbatimModuleSyntax": true,

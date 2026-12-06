@@ -556,7 +556,7 @@ export class EmDashRuntime {
 				this.sandboxedPlugins.delete(key);
 				marketplacePluginKeys.delete(key);
 				sandboxedRouteMetaCache.delete(pluginId);
-			marketplaceManifestCache.delete(pluginId);
+				marketplaceManifestCache.delete(pluginId);
 			}
 
 			// Load newly active marketplace plugins.

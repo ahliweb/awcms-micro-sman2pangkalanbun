@@ -39,7 +39,11 @@ export function MenuList() {
 				title: t`Menu created`,
 				description: t`Menu "${menu.label}" has been created.`,
 			});
-			void navigate({ to: "/menus/$name", params: { name: menu.name }, search: { locale: undefined } });
+			void navigate({
+				to: "/menus/$name",
+				params: { name: menu.name },
+				search: { locale: undefined },
+			});
 		},
 		onError: (error: Error) => {
 			setCreateError(error.message);
@@ -167,7 +171,12 @@ export function MenuList() {
 							key={menu.id}
 							className="border rounded-lg p-6 flex items-center justify-between hover:bg-kumo-tint transition-colors"
 						>
-							<Link to="/menus/$name" params={{ name: menu.name }} search={{ locale: undefined }} className="flex-1">
+							<Link
+								to="/menus/$name"
+								params={{ name: menu.name }}
+								search={{ locale: undefined }}
+								className="flex-1"
+							>
 								<div>
 									<h3 className="font-semibold text-lg">{menu.label}</h3>
 									<p className="text-sm text-kumo-subtle">

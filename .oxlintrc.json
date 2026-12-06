@@ -17,7 +17,6 @@
 			}
 		],
 		"unicorn/filename-case": "off",
-		"unicorn/prevent-abbreviations": "off",
 		"unicorn/no-null": "off",
 		"unicorn/prefer-add-event-listener": "off",
 		"typescript/no-unsafe-type-assertion": "warn",
@@ -49,6 +48,15 @@
 		"e18e/prefer-static-regex": "error"
 	},
 	"overrides": [
+		{
+			"files": [
+				"packages/plugins/sandboxed-test/src/**/*.ts",
+				"packages/plugins/marketplace-test/src/**/*.ts"
+			],
+			"rules": {
+				"typescript/no-useless-default-assignment": "off"
+			}
+		},
 		{
 			"files": ["**/*.test.ts", "**/*.test.tsx", "**/tests/**/*.ts", "**/tests/**/*.tsx"],
 			"rules": {

@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import plugin from "../src/sandbox-entry.js";
 
+function sortKey(value: unknown): string {
+	if (value === null || value === undefined) return "";
+	return typeof value === "string" ? value : JSON.stringify(value);
+}
+
 type RecordData = Record<string, unknown>;
 
 class MockCollection {
@@ -45,8 +50,8 @@ class MockCollection {
 		if (orderByEntry) {
 			const [key, dir] = orderByEntry;
 			items = items.toSorted((a, b) => {
-				const av = String(a.data[key] ?? "");
-				const bv = String(b.data[key] ?? "");
+				const av = sortKey(a.data[key]);
+				const bv = sortKey(b.data[key]);
 				return dir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
 			});
 		}
