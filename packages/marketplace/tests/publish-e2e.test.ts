@@ -11,8 +11,8 @@
 
 import { execSync } from "node:child_process";
 import { timingSafeEqual as nodeTimingSafeEqual } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFileSync, statSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
 import Database from "better-sqlite3";
@@ -143,19 +143,27 @@ let auditLogTarball: Buffer;
 let auditLogVersion: string;
 
 beforeAll(async () => {
-	// Build the audit-log plugin tarball
+	// Build the audit-log plugin tarball. The bundler names it after the
+	// manifest version (from the plugin source), which can differ from the
+	// package.json version, so pick the tarball the bundler just wrote
+	// instead of deriving the name from package.json.
+	const distDir = join(REPO_ROOT, "packages/plugins/audit-log/dist");
+	const buildStartedAt = Date.now() - 1000;
 	execSync("node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log", {
 		cwd: REPO_ROOT,
 		stdio: "pipe",
 	});
 
-	const auditLogPkg = JSON.parse(
-		readFileSync(join(REPO_ROOT, "packages/plugins/audit-log/package.json"), "utf-8"),
-	) as { version: string };
-	auditLogVersion = auditLogPkg.version;
-
-	const distDir = join(REPO_ROOT, "packages/plugins/audit-log/dist");
-	const tarballName = `audit-log-${auditLogVersion}.tar.gz`;
+	const tarballs = (await readdir(distDir))
+		.filter((name) => /^audit-log-.+\.tar\.gz$/.test(name))
+		.map((name) => ({ name, mtimeMs: statSync(join(distDir, name)).mtimeMs }))
+		.filter((entry) => entry.mtimeMs >= buildStartedAt)
+		.toSorted((a, b) => b.mtimeMs - a.mtimeMs);
+	const tarballName = tarballs[0]?.name;
+	if (!tarballName) {
+		throw new Error(`Bundler did not produce an audit-log tarball in ${distDir}`);
+	}
+	auditLogVersion = tarballName.slice("audit-log-".length, -".tar.gz".length);
 	auditLogTarball = await readFile(join(distDir, tarballName));
 }, 30000);
 

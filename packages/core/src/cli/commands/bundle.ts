@@ -44,6 +44,41 @@ const SLASH_RE = /\//g;
 const LEADING_AT_RE = /^@/;
 const emdash_SCOPE_RE = /^@emdash-cms\//;
 
+/**
+ * Stand-in for the "emdash" module when bundling a sandboxed plugin backend.
+ * Mirrors the runtime exports a sandbox entry may import (definePlugin and
+ * PluginRouteError) without pulling the whole core package into the bundle.
+ */
+const EMDASH_SHIM_SOURCE = `export const definePlugin = (d) => d;
+export class PluginRouteError extends Error {
+	constructor(code, message, status = 400, details) {
+		super(message);
+		this.code = code;
+		this.status = status;
+		this.details = details;
+		this.name = "PluginRouteError";
+	}
+	static badRequest(message, details) {
+		return new PluginRouteError("BAD_REQUEST", message, 400, details);
+	}
+	static unauthorized(message = "Unauthorized") {
+		return new PluginRouteError("UNAUTHORIZED", message, 401);
+	}
+	static forbidden(message = "Forbidden") {
+		return new PluginRouteError("FORBIDDEN", message, 403);
+	}
+	static notFound(message = "Not found") {
+		return new PluginRouteError("NOT_FOUND", message, 404);
+	}
+	static conflict(message, details) {
+		return new PluginRouteError("CONFLICT", message, 409, details);
+	}
+	static internal(message = "Internal error") {
+		return new PluginRouteError("INTERNAL_ERROR", message, 500);
+	}
+}
+`;
+
 export const bundleCommand = defineCommand({
 	meta: {
 		name: "bundle",
@@ -180,6 +215,7 @@ export const bundleCommand = defineCommand({
 				dts: false,
 				platform: "node",
 				external: ["emdash", emdash_SCOPE_RE],
+				inlineOnly: false,
 			});
 
 			// Symlink plugin's node_modules so the built module can resolve
@@ -249,10 +285,7 @@ export const bundleCommand = defineCommand({
 								const backendProbeDir = join(tmpDir, "backend-probe");
 								const probeShimDir = join(tmpDir, "probe-shims");
 								await mkdir(probeShimDir, { recursive: true });
-								await writeFile(
-									join(probeShimDir, "emdash.mjs"),
-									"export const definePlugin = (d) => d;\n",
-								);
+								await writeFile(join(probeShimDir, "emdash.mjs"), EMDASH_SHIM_SOURCE);
 								await build({
 									config: false,
 									entry: [backendEntry],
@@ -261,6 +294,7 @@ export const bundleCommand = defineCommand({
 									dts: false,
 									platform: "neutral",
 									external: [],
+									inlineOnly: false,
 									alias: { emdash: join(probeShimDir, "emdash.mjs") },
 									treeshake: true,
 								});
@@ -366,7 +400,7 @@ export const bundleCommand = defineCommand({
 				// format, and PluginContext is a type-only import that disappears.
 				const shimDir = join(tmpDir, "shims");
 				await mkdir(shimDir, { recursive: true });
-				await writeFile(join(shimDir, "emdash.mjs"), "export const definePlugin = (d) => d;\n");
+				await writeFile(join(shimDir, "emdash.mjs"), EMDASH_SHIM_SOURCE);
 
 				await build({
 					config: false,
@@ -378,6 +412,7 @@ export const bundleCommand = defineCommand({
 					// Bundle everything for a self-contained sandbox file,
 					// but alias emdash to our shim so we don't pull in the core.
 					external: [],
+					inlineOnly: false,
 					alias: { emdash: join(shimDir, "emdash.mjs") },
 					minify: true,
 					treeshake: true,
@@ -410,6 +445,7 @@ export const bundleCommand = defineCommand({
 					dts: false,
 					platform: "neutral",
 					external: [],
+					inlineOnly: false,
 					minify: true,
 					treeshake: true,
 				});
