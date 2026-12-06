@@ -13,7 +13,7 @@ import { execSync } from "node:child_process";
 import { timingSafeEqual as nodeTimingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import { resolve } from "node:path";
 
 import Database from "better-sqlite3";
 import { describe, it, expect, beforeAll, beforeEach } from "vitest";
@@ -143,20 +143,24 @@ let auditLogTarball: Buffer;
 let auditLogVersion: string;
 
 beforeAll(async () => {
-	// Build the audit-log plugin tarball
-	execSync("node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log", {
-		cwd: REPO_ROOT,
-		stdio: "pipe",
-	});
-
-	const auditLogPkg = JSON.parse(
-		readFileSync(join(REPO_ROOT, "packages/plugins/audit-log/package.json"), "utf-8"),
-	) as { version: string };
-	auditLogVersion = auditLogPkg.version;
-
-	const distDir = join(REPO_ROOT, "packages/plugins/audit-log/dist");
-	const tarballName = `audit-log-${auditLogVersion}.tar.gz`;
-	auditLogTarball = await readFile(join(distDir, tarballName));
+	// Build the audit-log plugin tarball. The bundler names it after the
+	// manifest version (from the plugin source), which can differ from the
+	// package.json version, so take the name from the bundler's own output.
+	const bundleOutput = execSync(
+		"node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log",
+		{
+			cwd: REPO_ROOT,
+			stdio: "pipe",
+			encoding: "utf-8",
+		},
+	);
+	const tarballPath = /Path:\s*(\S+\.tar\.gz)/.exec(bundleOutput)?.[1];
+	if (!tarballPath) {
+		throw new Error(`Could not find tarball path in bundle output:\n${bundleOutput}`);
+	}
+	const versionMatch = /audit-log-(.+)\.tar\.gz$/.exec(tarballPath);
+	auditLogVersion = versionMatch![1]!;
+	auditLogTarball = await readFile(tarballPath);
 }, 30000);
 
 // ── Tests ──────────────────────────────────────────────────────

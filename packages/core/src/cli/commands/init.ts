@@ -9,7 +9,6 @@ import { resolve } from "node:path";
 
 import { defineCommand } from "citty";
 import consola from "consola";
-
 import { CompiledQuery } from "kysely";
 
 import { createDatabase } from "../../database/connection.js";
