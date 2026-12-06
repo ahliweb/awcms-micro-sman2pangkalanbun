@@ -11,9 +11,9 @@
 
 import { execSync } from "node:child_process";
 import { timingSafeEqual as nodeTimingSafeEqual } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readFileSync, statSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
+import { resolve, join } from "node:path";
 
 import Database from "better-sqlite3";
 import { describe, it, expect, beforeAll, beforeEach } from "vitest";
@@ -145,22 +145,26 @@ let auditLogVersion: string;
 beforeAll(async () => {
 	// Build the audit-log plugin tarball. The bundler names it after the
 	// manifest version (from the plugin source), which can differ from the
-	// package.json version, so take the name from the bundler's own output.
-	const bundleOutput = execSync(
-		"node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log 2>&1",
-		{
-			cwd: REPO_ROOT,
-			stdio: "pipe",
-			encoding: "utf-8",
-		},
-	);
-	const tarballPath = /Path:\s*(\S+\.tar\.gz)/.exec(bundleOutput)?.[1];
-	if (!tarballPath) {
-		throw new Error(`Could not find tarball path in bundle output:\n${bundleOutput}`);
+	// package.json version, so pick the tarball the bundler just wrote
+	// instead of deriving the name from package.json.
+	const distDir = join(REPO_ROOT, "packages/plugins/audit-log/dist");
+	const buildStartedAt = Date.now() - 1000;
+	execSync("node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log", {
+		cwd: REPO_ROOT,
+		stdio: "pipe",
+	});
+
+	const tarballs = (await readdir(distDir))
+		.filter((name) => /^audit-log-.+\.tar\.gz$/.test(name))
+		.map((name) => ({ name, mtimeMs: statSync(join(distDir, name)).mtimeMs }))
+		.filter((entry) => entry.mtimeMs >= buildStartedAt)
+		.toSorted((a, b) => b.mtimeMs - a.mtimeMs);
+	const tarballName = tarballs[0]?.name;
+	if (!tarballName) {
+		throw new Error(`Bundler did not produce an audit-log tarball in ${distDir}`);
 	}
-	const versionMatch = /audit-log-(.+)\.tar\.gz$/.exec(tarballPath);
-	auditLogVersion = versionMatch![1]!;
-	auditLogTarball = await readFile(tarballPath);
+	auditLogVersion = tarballName.slice("audit-log-".length, -".tar.gz".length);
+	auditLogTarball = await readFile(join(distDir, tarballName));
 }, 30000);
 
 // ── Tests ──────────────────────────────────────────────────────

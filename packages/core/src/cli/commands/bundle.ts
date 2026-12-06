@@ -180,6 +180,7 @@ export const bundleCommand = defineCommand({
 				dts: false,
 				platform: "node",
 				external: ["emdash", emdash_SCOPE_RE],
+				inlineOnly: false,
 			});
 
 			// Symlink plugin's node_modules so the built module can resolve
