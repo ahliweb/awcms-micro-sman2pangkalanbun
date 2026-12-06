@@ -261,6 +261,7 @@ export const bundleCommand = defineCommand({
 									dts: false,
 									platform: "neutral",
 									external: [],
+									inlineOnly: false,
 									alias: { emdash: join(probeShimDir, "emdash.mjs") },
 									treeshake: true,
 								});
@@ -378,6 +379,7 @@ export const bundleCommand = defineCommand({
 					// Bundle everything for a self-contained sandbox file,
 					// but alias emdash to our shim so we don't pull in the core.
 					external: [],
+					inlineOnly: false,
 					alias: { emdash: join(shimDir, "emdash.mjs") },
 					minify: true,
 					treeshake: true,
@@ -410,6 +412,7 @@ export const bundleCommand = defineCommand({
 					dts: false,
 					platform: "neutral",
 					external: [],
+					inlineOnly: false,
 					minify: true,
 					treeshake: true,
 				});

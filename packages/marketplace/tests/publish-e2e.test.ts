@@ -147,7 +147,7 @@ beforeAll(async () => {
 	// manifest version (from the plugin source), which can differ from the
 	// package.json version, so take the name from the bundler's own output.
 	const bundleOutput = execSync(
-		"node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log",
+		"node packages/core/dist/cli/index.mjs plugin bundle --dir packages/plugins/audit-log 2>&1",
 		{
 			cwd: REPO_ROOT,
 			stdio: "pipe",
