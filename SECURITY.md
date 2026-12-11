@@ -44,4 +44,3 @@ Pull requests and pushes to `main` run the `ci-keamanan` workflow (check `keaman
 - **Per-ecosystem checks (L1, `tools/ci/l1/`):** OSV-Scanner offline on `pnpm-lock.yaml`, zizmor and actionlint on the workflows, hadolint on the `Dockerfile`, and ShellCheck on shell scripts. Tool binaries are pinned by version and SHA256.
 
 CodeQL is not used. Workflow analysis is covered by pattern-matching workflow rules, whose depth is not equivalent to CodeQL data-flow analysis. This follows the internal cross-portfolio standard (DL-098, DL-122). Results are not uploaded to GitHub code scanning.
-
