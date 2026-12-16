@@ -81,34 +81,71 @@ const user = Astro.locals.user;
 					return payload.data;
 				}
 
+				function makeCell(className) {
+					const td = document.createElement("td");
+					if (className) td.className = className;
+					return td;
+				}
+
+				function makeText(tag, text, className) {
+					const el = document.createElement(tag);
+					el.textContent = text;
+					if (className) el.className = className;
+					return el;
+				}
+
+				function makeActionButton(action, nisn, label) {
+					const button = document.createElement("button");
+					button.type = "button";
+					button.dataset.action = action;
+					button.dataset.nisn = nisn;
+					button.textContent = label;
+					return button;
+				}
+
+				function renderTelemetry(td, count, lastAt) {
+					if (!lastAt) {
+						td.textContent = "Belum";
+						return;
+					}
+					td.textContent = `${count}x (terakhir ${new Date(lastAt).toLocaleString()})`;
+				}
+
 				function renderRows(items) {
-					rowsEl.innerHTML = "";
+					rowsEl.replaceChildren();
 					if (!items.length) {
-						rowsEl.innerHTML = '<tr><td colspan="6" class="empty">Belum ada data siswa.</td></tr>';
+						const emptyRow = document.createElement("tr");
+						const emptyCell = makeText("td", "Belum ada data siswa.", "empty");
+						emptyCell.colSpan = 6;
+						emptyRow.append(emptyCell);
+						rowsEl.append(emptyRow);
 						return;
 					}
 
 					for (const item of items) {
-						const openedText = item.lastOpenedAt
-							? `${item.openedCount}x (terakhir ${new Date(item.lastOpenedAt).toLocaleString()})`
-							: "Belum";
-						const downloadedText = item.lastDownloadedAt
-							? `${item.downloadedCount}x (terakhir ${new Date(item.lastDownloadedAt).toLocaleString()})`
-							: "Belum";
-
+						const nisn = String(item.nisn ?? "");
 						const tr = document.createElement("tr");
-						tr.innerHTML = `
-							<td>${item.nisn || "-"}</td>
-							<td>${item.name || "-"}</td>
-							<td>${item.pdfFilename || "-"}</td>
-							<td>${openedText}</td>
-							<td>${downloadedText}</td>
-							<td class="actions-cell">
-								<button type="button" data-action="open" data-nisn="${item.nisn}">Buka PDF</button>
-								<button type="button" data-action="download" data-nisn="${item.nisn}">Unduh PDF</button>
-							</td>
-						`;
-						rowsEl.appendChild(tr);
+
+						const nisnCell = makeCell();
+						nisnCell.textContent = nisn || "-";
+
+						const nameCell = makeText("td", String(item.name || "-"));
+						const fileCell = makeText("td", String(item.pdfFilename || "-"));
+
+						const openedCell = makeCell();
+						renderTelemetry(openedCell, item.openedCount, item.lastOpenedAt);
+
+						const downloadedCell = makeCell();
+						renderTelemetry(downloadedCell, item.downloadedCount, item.lastDownloadedAt);
+
+						const actionsCell = makeCell("actions-cell");
+						actionsCell.append(
+							makeActionButton("open", nisn, "Buka PDF"),
+							makeActionButton("download", nisn, "Unduh PDF"),
+						);
+
+						tr.append(nisnCell, nameCell, fileCell, openedCell, downloadedCell, actionsCell);
+						rowsEl.append(tr);
 					}
 				}
 
