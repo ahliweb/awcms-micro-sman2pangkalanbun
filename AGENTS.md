@@ -140,6 +140,8 @@ EmDash is an Astro-native CMS
 
 ## Code Patterns
 
+- **Input validation and sanitization (internal cross-portfolio standard, DL-190).** Every piece of untrusted input (forms, JSON, query strings, headers, file names, uploads) MUST be validated at the server-side trust boundary with an allow-list schema that rejects unknown keys; client-side validation is convenience only. Values are stored in their original form and encoded for the output context (HTML, attribute, URL, JavaScript, CSS, log, CSV); SQL MUST be parameterized and OS commands shell-free. `set:html`, `innerHTML`, `dangerouslySetInnerHTML`, and unparameterized raw SQL MUST NOT be used with user input without written justification in the PR. Every new field MUST have negative tests. Full rules and the review checklist: `project-docs/input-validation-and-sanitization.md` (the local copy of that standard).
+
 ### Database: Never Interpolate Into SQL
 
 Kysely is the query builder. Use it properly:
