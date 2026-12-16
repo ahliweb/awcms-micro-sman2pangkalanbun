@@ -115,4 +115,25 @@ test.describe("Kelulusan flows", () => {
 			})
 			.toContain("1");
 	});
+
+	test("admin list renders stored values as inert text", async ({ admin, page, serverInfo }) => {
+		await admin.devBypassAuth();
+		const markupLikeName = "<b id='injected-probe'>Nama</b> & <i>teks</i>";
+		await upsertStudent(
+			page,
+			serverInfo.sessionCookie,
+			serverInfo.mediaIds.testImage,
+			"5544332211",
+			markupLikeName,
+		);
+
+		await page.goto("/kelulusan/admin");
+
+		const row = page.locator("#rows tr", { hasText: "5544332211" }).first();
+		await expect(row).toBeVisible();
+		// The stored value is shown literally; no element is created from it.
+		await expect(row).toContainText(markupLikeName);
+		await expect(page.locator("#rows #injected-probe")).toHaveCount(0);
+		await expect(row.locator("td").nth(1).locator("*")).toHaveCount(0);
+	});
 });

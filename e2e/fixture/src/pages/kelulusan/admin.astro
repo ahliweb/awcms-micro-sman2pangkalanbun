@@ -62,22 +62,36 @@ const user = Astro.locals.user;
 				return payload;
 			}
 
+			function cell(text) {
+				const td = document.createElement("td");
+				td.textContent = String(text ?? "");
+				return td;
+			}
+
+			function actionButton(action, nisn, label) {
+				const button = document.createElement("button");
+				button.dataset.action = action;
+				button.dataset.nisn = nisn;
+				button.textContent = label;
+				return button;
+			}
+
 			function render(items) {
-				rowsEl.innerHTML = "";
+				rowsEl.replaceChildren();
 				for (const item of items) {
+					const nisn = String(item.nisn ?? "");
 					const tr = document.createElement("tr");
-					tr.innerHTML = `
-						<td>${item.nisn}</td>
-						<td>${item.name}</td>
-						<td>${item.pdfFilename}</td>
-						<td>${item.openedCount}</td>
-						<td>${item.downloadedCount}</td>
-						<td>
-							<button data-action="open" data-nisn="${item.nisn}">Open</button>
-							<button data-action="download" data-nisn="${item.nisn}">Download</button>
-						</td>
-					`;
-					rowsEl.appendChild(tr);
+					const actions = document.createElement("td");
+					actions.append(actionButton("open", nisn, "Open"), actionButton("download", nisn, "Download"));
+					tr.append(
+						cell(item.nisn),
+						cell(item.name),
+						cell(item.pdfFilename),
+						cell(item.openedCount),
+						cell(item.downloadedCount),
+						actions,
+					);
+					rowsEl.append(tr);
 				}
 			}
 
