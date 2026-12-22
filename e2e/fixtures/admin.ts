@@ -499,12 +499,12 @@ export class AdminPage {
 	}
 
 	/**
-	 * Click "Edit" link for an existing translation in the sidebar.
+	 * Click the "Edit" button for an existing translation in the sidebar.
 	 */
 	async clickEditTranslation(locale: string): Promise<void> {
 		const sidebar = this.page.locator("div:has(> h3:text-is('Translations'))");
 		const localeRow = sidebar.locator(`div:has(> div > span.uppercase:text-is("${locale}"))`);
-		await localeRow.getByRole("link", { name: "Edit" }).click();
+		await localeRow.getByRole("button", { name: "Edit" }).click();
 	}
 
 	/**
@@ -520,13 +520,13 @@ export class AdminPage {
 	}
 
 	/**
-	 * Check if an "Edit" link exists for a locale in the translations sidebar.
+	 * Check if an "Edit" button exists for a locale in the translations sidebar.
 	 */
 	async hasEditTranslationLink(locale: string): Promise<boolean> {
 		const sidebar = this.page.locator("div:has(> h3:text-is('Translations'))");
 		const localeRow = sidebar.locator(`div:has(> div > span.uppercase:text-is("${locale}"))`);
 		return localeRow
-			.getByRole("link", { name: "Edit" })
+			.getByRole("button", { name: "Edit" })
 			.isVisible({ timeout: 3000 })
 			.catch(() => false);
 	}
