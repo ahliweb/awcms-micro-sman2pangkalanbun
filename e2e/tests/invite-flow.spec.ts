@@ -24,7 +24,8 @@ import { SERVER_INFO_PATH } from "../fixtures/server-info-path";
 import { addVirtualWebAuthnAuthenticator } from "../fixtures/virtual-authenticator";
 
 // Regex patterns
-const ADMIN_URL_PATTERN = /\/_emdash\/admin/;
+// Matches the admin home only. An open-ended pattern also matches the invite page itself.
+const ADMIN_URL_PATTERN = /\/_emdash\/admin\/?$/;
 const INVITE_URL_REGEX = /https?:\/\/[^\s]+\/admin\/invite\/accept\?token=[^\s]+/;
 const URL_IN_TEXT_REGEX = /https?:\/\/[^\s]+/;
 
