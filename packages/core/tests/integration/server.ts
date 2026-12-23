@@ -75,16 +75,20 @@ export interface TestServerContext {
 // ---------------------------------------------------------------------------
 
 /**
- * Astro requires Node.js >= 22.12.0. Call from a `beforeAll` to fail the
+ * Astro requires Node.js >= 22.23.4. Call from a `beforeAll` to fail the
  * suite immediately when the environment is misconfigured rather than
  * silently skipping.
  */
 export function assertNodeVersion(): void {
-	const [major, minor] = process.versions.node.split(".").map(Number) as [number, number];
-	const ok = major! > 22 || (major === 22 && minor! >= 12);
+	const [major, minor, patch] = process.versions.node.split(".").map(Number) as [
+		number,
+		number,
+		number,
+	];
+	const ok = major > 22 || (major === 22 && (minor > 23 || (minor === 23 && patch >= 4)));
 	if (!ok) {
 		throw new Error(
-			`Integration tests require Node.js >= 22.12.0 (running ${process.versions.node}). ` +
+			`Integration tests require Node.js >= 22.23.4 (running ${process.versions.node}). ` +
 				`Update your Node version instead of skipping tests.`,
 		);
 	}
@@ -177,11 +181,15 @@ export async function createTestServer(options: TestServerOptions): Promise<Test
 	}
 
 	// --- 2. Start dev server ---
+	// Test files share this project root and run in parallel. Astro allows one dev
+	// server per root unless it is told to ignore the lock file.
 	const astroBin = join(fixtureNodeModules, ".bin", "astro");
-	const server = spawn(astroBin, ["dev", "--port", String(port)], {
+	const server = spawn(astroBin, ["dev", "--ignore-lock", "--port", String(port)], {
 		cwd: workDir,
 		env: {
 			...process.env,
+			// Astro does not attach its request handler when it runs under Vitest.
+			VITEST: undefined,
 			EMDASH_TEST_DB: `file:${dbPath}`,
 			EMDASH_TEST_UPLOADS: uploadsDir,
 			...options.env,

@@ -27,6 +27,7 @@ temp
 *.db
 *.db-shm
 *.db-wal
+*.db.bak
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

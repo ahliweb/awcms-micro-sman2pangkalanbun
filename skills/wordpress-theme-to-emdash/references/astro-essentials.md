@@ -2,7 +2,7 @@
 
 A great EmDash theme is a great Astro site. This reference covers Astro fundamentals for building high-quality themes.
 
-**EmDash targets Astro 6.** This document reflects Astro 6 APIs and patterns.
+**EmDash targets Astro 7.** This document reflects Astro 7 APIs and patterns.
 
 ## Core Concepts
 
@@ -500,34 +500,36 @@ import heroImage from "../images/hero.jpg";
 
 ### Fonts
 
-Astro 6 includes experimental font optimization:
+Astro downloads and self-hosts the fonts listed in its config:
 
 ```javascript
 // astro.config.mjs
+import { defineConfig, fontProviders } from "astro/config";
+
 export default defineConfig({
-	experimental: {
-		fonts: true,
-	},
+	fonts: [
+		{
+			provider: fontProviders.google(),
+			name: "Inter",
+			cssVariable: "--font-inter",
+			weights: [400, 500, 600, 700],
+			styles: ["normal", "italic"],
+		},
+	],
 });
 ```
 
 ```astro
 ---
-import { Font } from "astro:fonts";
+import { Font } from "astro:assets";
 ---
 <head>
-  <Font
-    family="Inter"
-    weights={[400, 500, 600, 700]}
-    styles={["normal", "italic"]}
-    display="swap"
-    preload
-  />
+  <Font cssVariable="--font-inter" preload />
 </head>
 
 <style>
   body {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
   }
 </style>
 ```
@@ -1008,13 +1010,19 @@ EmDash uses Portable Text (structured JSON) instead of Markdown, enabling:
 - Custom block types (embeds, galleries, etc.)
 - No build step for content changes
 
-## Astro 6 Specifics
+## Astro 7 Specifics
 
 ### Requirements
 
-- **Node 22.12.0+** required (Node 18 and 20 dropped)
-- **Vite 7** under the hood
+- **Node 22.23.4+** required (Node 18 and 20 dropped)
+- **Vite 8** under the hood
 - **Zod 4** for schemas
+
+### Key Changes from Astro 6
+
+- The compiler rejects invalid templates. Close every tag, and write comments inside a `{...}` expression as `{/* ... */}`, not `<!-- ... -->`.
+- `cache` and `routeRules` are top-level options in `astro.config.mjs`. The config fails to load when they are still under `experimental`.
+- Only one `astro dev` runs per project. Stop the first one with `astro dev stop`, or start a second one with `astro dev --ignore-lock`.
 
 ### Key Changes from Astro 5
 
@@ -1111,7 +1119,7 @@ export default defineConfig({
 
 ### TypeScript Config
 
-Astro 6 requires these settings for content collections:
+Astro requires these settings for content collections:
 
 ```json
 {
@@ -1125,12 +1133,12 @@ Astro 6 requires these settings for content collections:
 
 ### Migration Checklist
 
-When porting themes to Astro 6:
+When porting themes to Astro 7:
 
-- [ ] Ensure Node 22+ in deployment environment
+- [ ] Ensure Node 22.23.4+ in deployment environment
 - [ ] Update Zod schemas to v4 syntax
 - [ ] Replace `ViewTransitions` with `ClientRouter`
 - [ ] Replace `Astro.glob()` with `import.meta.glob()`
 - [ ] Use `render(entry)` instead of `entry.render()`
 - [ ] Check image sizing behavior if using Astro Image
-- [ ] Test any Vite plugins for v7 compatibility
+- [ ] Test any Vite plugins for v8 compatibility

@@ -16,7 +16,10 @@ const registrationCredential = z.object({
 	response: z.object({
 		clientDataJSON: z.string(),
 		attestationObject: z.string(),
-		transports: z.array(authenticatorTransport).optional(),
+		transports: z
+			.array(authenticatorTransport)
+			.max(authenticatorTransport.options.length)
+			.optional(),
 	}),
 	authenticatorAttachment: z.enum(["platform", "cross-platform"]).optional(),
 });

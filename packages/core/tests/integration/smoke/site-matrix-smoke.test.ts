@@ -180,10 +180,15 @@ async function bootSite(site: SiteCase): Promise<BootedServer> {
 	}
 
 	const baseUrl = `http://localhost:${site.port}`;
-	const serverProcess = spawn("pnpm", ["exec", "astro", "dev", "--port", String(site.port)], {
+	// Some sites are started twice. A killed server leaves Astro's lock file behind,
+	// so ignore it.
+	const astroArgs = ["exec", "astro", "dev", "--ignore-lock", "--port", String(site.port)];
+	const serverProcess = spawn("pnpm", astroArgs, {
 		cwd: site.dir,
 		env: {
 			...process.env,
+			// Astro does not attach its request handler when it runs under Vitest.
+			VITEST: undefined,
 			CI: "true",
 		},
 		stdio: "pipe",
