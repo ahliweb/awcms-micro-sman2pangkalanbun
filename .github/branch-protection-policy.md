@@ -19,6 +19,7 @@ Protect `main` with required checks from repository workflows:
 - `CI / E2E Tests`
 - `PR Compliance / Validate PR`
 - `Query Counts / Measure`
+- `keamanan / sast-rahasia-dependensi` (workflow `ci-keamanan`: gitleaks on the commit range, OpenGrep SAST, and the L1 per-ecosystem checks; replaces CodeQL, internal cross-portfolio standard DL-098 and DL-122). Add it as required only after its findings are resolved or triaged.
 
 ## Merge Requirements
 
