@@ -258,7 +258,7 @@ export default async function globalSetup(): Promise<void> {
 
 	// 2. Start dev server (with marketplace URL injected via env)
 	const astroBin = join(fixtureNodeModules, ".bin", "astro");
-	const server = spawn(astroBin, ["dev", "--port", String(PORT)], {
+	const server = spawn(astroBin, ["dev", "--ignore-lock", "--port", String(PORT)], {
 		cwd: workDir,
 		env: {
 			...process.env,

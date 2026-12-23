@@ -20,7 +20,7 @@ export interface TargetRoute {
 /**
  * A deployed demo we measure. Sites share the same route set and are compared
  * head-to-head on the dashboard. `blog` is the baseline; `cache` runs with
- * Astro's experimental cache provider enabled.
+ * Astro's cache provider enabled.
  */
 export interface Site {
 	/** Stable slug stored in `perf_results.site`. */

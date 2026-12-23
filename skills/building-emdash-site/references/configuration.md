@@ -196,10 +196,10 @@ Key dependencies for a Node.js site:
 ```json
 {
 	"dependencies": {
-		"astro": "^6.0.0",
+		"astro": "^7.5.3",
 		"emdash": "workspace:*",
-		"@astrojs/node": "^9.0.0",
-		"@astrojs/react": "^4.0.0",
+		"@astrojs/node": "^11.2.2",
+		"@astrojs/react": "^7.1.11",
 		"react": "^18.0.0",
 		"react-dom": "^18.0.0"
 	}
