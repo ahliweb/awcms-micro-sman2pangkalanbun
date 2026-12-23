@@ -194,7 +194,8 @@ function seedSqliteCli() {
 // Local D1 state persists in .wrangler/state across dev → preview.
 async function seedD1ViaDevBypass(events) {
 	process.stdout.write(`--- seeding via astro dev + dev-bypass ---\n`);
-	const child = spawn("pnpm", ["exec", "astro", "dev", "--host", HOST, "--port", String(PORT)], {
+	const devArgs = ["exec", "astro", "dev", "--ignore-lock", "--host", HOST, "--port", String(PORT)];
+	const child = spawn("pnpm", devArgs, {
 		cwd: fixtureDir,
 		env: {
 			...process.env,

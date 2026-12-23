@@ -13,7 +13,7 @@ Port WordPress themes to EmDash in six phases. **Read the phase file before star
 2. **Take screenshots of demo** - Identify the demo URL and capture all page types using agent-browser before starting work
 3. **No hard-coded content** - Use `getSiteSettings()` for title/tagline, `getMenu()` for navigation
 4. **Server-rendered pages** - Never use `getStaticPaths()` for EmDash content
-5. **Astro 6** - Use `ClientRouter` not `ViewTransitions`, Zod 4 syntax, Node 22+
+5. **Astro 7** - Use `ClientRouter` not `ViewTransitions`, Zod 4 syntax, Node 22.23.4+
 6. **Use emdash Image component** - For all images, import Image from "emdash/ui"
 
 ## Phases
@@ -76,7 +76,7 @@ Port WordPress themes to EmDash in six phases. **Read the phase file before star
 
 ## Reference Documents
 
-- `references/astro-essentials.md` - Astro 6 patterns
+- `references/astro-essentials.md` - Astro 7 patterns
 - `references/template-patterns.md` - PHP → Astro conversion
 - `references/concept-mapping.md` - WP → EmDash concepts
 - `references/emdash-api.md` - Full API reference

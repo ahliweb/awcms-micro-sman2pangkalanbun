@@ -177,8 +177,10 @@ export async function createTestServer(options: TestServerOptions): Promise<Test
 	}
 
 	// --- 2. Start dev server ---
+	// Test files share this project root and run in parallel. Astro allows one dev
+	// server per root unless it is told to ignore the lock file.
 	const astroBin = join(fixtureNodeModules, ".bin", "astro");
-	const server = spawn(astroBin, ["dev", "--port", String(port)], {
+	const server = spawn(astroBin, ["dev", "--ignore-lock", "--port", String(port)], {
 		cwd: workDir,
 		env: {
 			...process.env,

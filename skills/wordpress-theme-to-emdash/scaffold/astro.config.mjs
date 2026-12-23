@@ -15,13 +15,13 @@ export default defineConfig({
 		}),
 	],
 	// Optional: Add custom fonts
-	// experimental: {
-	// 	fonts: [
-	// 		{
-	// 			provider: "google",
-	// 			family: "Inter",
-	// 			weights: [400, 500, 600, 700],
-	// 		},
-	// 	],
-	// },
+	// (import fontProviders from "astro/config")
+	// fonts: [
+	// 	{
+	// 		provider: fontProviders.google(),
+	// 		name: "Inter",
+	// 		cssVariable: "--font-inter",
+	// 		weights: [400, 500, 600, 700],
+	// 	},
+	// ],
 });

@@ -1,9 +1,9 @@
 # Emdash Perf Monitor
 
-Tracks cold start / TTFB of the emdash demo sites over time from multiple regions. Two sites are measured in parallel so the effect of Astro's experimental cache provider can be compared head-to-head:
+Tracks cold start / TTFB of the emdash demo sites over time from multiple regions. Two sites are measured in parallel so the effect of Astro's cache provider can be compared head-to-head:
 
 - `blog` -- `blog-demo.emdashcms.com` (baseline, catalog Astro)
-- `cache` -- `cache-demo.emdashcms.com` (prerelease Astro with `cacheCloudflare()` enabled)
+- `cache` -- `cache-demo.emdashcms.com` (same Astro version with `cacheCloudflare()` enabled)
 
 Each measurement row is tagged with a `site` column matching one of those ids.
 

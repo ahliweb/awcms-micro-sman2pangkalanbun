@@ -2,7 +2,7 @@
 
 This demo shows EmDash running on Cloudflare Workers with D1 database.
 
-Uses Astro 6 + `@astrojs/cloudflare` v13 which runs the real `workerd` runtime in development.
+Uses Astro 7 + `@astrojs/cloudflare` v14 which runs the real `workerd` runtime in development.
 
 ## Setup
 
@@ -55,7 +55,7 @@ This builds and deploys to Cloudflare Workers. EmDash handles migrations automat
 
 - `astro dev` now uses `workerd` (the real Workers runtime) - development matches production
 - `wrangler types` runs automatically before dev/build to generate TypeScript types for bindings
-- No `platformProxy` config needed - Astro 6 handles this automatically
+- No `platformProxy` config needed - the adapter handles this automatically
 
 ## TODO
 
