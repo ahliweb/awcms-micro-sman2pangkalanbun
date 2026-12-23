@@ -4,7 +4,10 @@ import {
 	contentCreateBody,
 	contentUpdateBody,
 	httpUrl,
+	inviteCompleteBody,
 	mediaUploadUrlBody,
+	setupAdminVerifyBody,
+	signupCompleteBody,
 	DEFAULT_MAX_UPLOAD_SIZE,
 } from "../../../src/api/schemas/index.js";
 
@@ -223,4 +226,35 @@ describe("mediaUploadUrlBody schema factory", () => {
 		}
 		expect(errorMessage).toContain("71MB");
 	});
+});
+
+describe("passkey registration bodies", () => {
+	const credential = (transports: unknown[]) => ({
+		id: "id",
+		rawId: "id",
+		type: "public-key",
+		response: { clientDataJSON: "e30", attestationObject: "o2", transports },
+	});
+	const bodies = {
+		signupCompleteBody: (transports: unknown[]) =>
+			signupCompleteBody.safeParse({ token: "t", credential: credential(transports) }),
+		inviteCompleteBody: (transports: unknown[]) =>
+			inviteCompleteBody.safeParse({ token: "t", credential: credential(transports) }),
+		setupAdminVerifyBody: (transports: unknown[]) =>
+			setupAdminVerifyBody.safeParse({ credential: credential(transports) }),
+	};
+
+	for (const [name, parse] of Object.entries(bodies)) {
+		it(`${name} accepts every known transport once`, () => {
+			expect(parse(["usb", "nfc", "ble", "internal", "hybrid"]).success).toBe(true);
+		});
+
+		// These routes need no login. Without a maximum, zod keeps one issue per wrong item,
+		// so a 10 MB body takes gigabytes of memory (GHSA-mrhx-c7xc-m3w5).
+		it(`${name} rejects an oversized transport list with a single issue`, () => {
+			const result = parse(Array.from({ length: 10_000 }).fill(1));
+			expect(result.success).toBe(false);
+			expect(result.error?.issues).toHaveLength(1);
+		});
+	}
 });

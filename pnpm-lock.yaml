@@ -552,10 +552,10 @@ importers:
         version: 5.0.0(@astrojs/starlight@0.43.4(astro@7.5.3(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(typescript@6.0.3))(tailwindcss@4.2.1)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.0
-        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.4.3)
+        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)
       agents:
         specifier: ^0.12.0
-        version: 0.12.0(@babel/core@7.29.0)(@babel/runtime@7.29.2)(@cloudflare/workers-types@5.20261217.1)(@x402/core@2.8.0)(@x402/evm@2.8.0(typescript@6.0.3))(ai@6.0.172(zod@4.4.3))(react@19.2.4)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(zod@4.4.3)
+        version: 0.12.0(@babel/core@7.29.0)(@babel/runtime@7.29.2)(@cloudflare/workers-types@5.20261217.1)(@x402/core@2.8.0)(@x402/evm@2.8.0(typescript@6.0.3))(ai@6.0.172(zod@4.6.7))(react@19.2.4)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(zod@4.6.7)
       astro:
         specifier: 'catalog:'
         version: 7.5.3(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -573,7 +573,7 @@ importers:
         version: 4.177.0(@types/node@25.6.2)(vitest@4.1.12)
       zod:
         specifier: ^4.4.1
-        version: 4.4.3
+        version: 4.6.7
 
   e2e/fixture:
     dependencies:
@@ -958,7 +958,7 @@ importers:
         version: 2.4.1
       zod:
         specifier: ^4.3.5
-        version: 4.4.3
+        version: 4.6.7
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: 'catalog:'
@@ -1201,7 +1201,7 @@ importers:
         version: 0.27.16(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.0
-        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.4.3)
+        version: 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)
       '@oslojs/crypto':
         specifier: 'catalog:'
         version: 1.0.1
@@ -1308,8 +1308,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.0
       zod:
-        specifier: ^4.3.5
-        version: 4.4.3
+        specifier: ^4.6.6
+        version: 4.6.7
     devDependencies:
       '@apidevtools/swagger-parser':
         specifier: ^12.1.0
@@ -1361,7 +1361,7 @@ importers:
         version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.6.2)(@vitest/browser-playwright@4.1.12)(@vitest/ui@4.1.12)(jsdom@26.1.0)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))
       zod-openapi:
         specifier: ^5.4.6
-        version: 5.4.6(zod@4.4.3)
+        version: 5.4.6(zod@4.6.7)
     optionalDependencies:
       '@libsql/kysely-libsql':
         specifier: ^0.4.0
@@ -1461,7 +1461,7 @@ importers:
         version: link:../../core
       zod:
         specifier: ^4.3.5
-        version: 4.4.3
+        version: 4.6.7
     devDependencies:
       tsdown:
         specifier: 'catalog:'
@@ -1647,7 +1647,7 @@ importers:
         version: link:../../core
       zod:
         specifier: ^4.3.5
-        version: 4.4.3
+        version: 4.6.7
     devDependencies:
       tsdown:
         specifier: 'catalog:'
@@ -10296,9 +10296,6 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zod@4.4.3:
-    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
-
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
@@ -10315,19 +10312,19 @@ snapshots:
 
   '@adraffy/ens-normalize@1.11.1': {}
 
-  '@ai-sdk/gateway@3.0.107(zod@4.4.3)':
+  '@ai-sdk/gateway@3.0.107(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.10
-      '@ai-sdk/provider-utils': 4.0.25(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.25(zod@4.6.7)
       '@vercel/oidc': 3.2.0
-      zod: 4.4.3
+      zod: 4.6.7
 
-  '@ai-sdk/provider-utils@4.0.25(zod@4.4.3)':
+  '@ai-sdk/provider-utils@4.0.25(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.10
       '@standard-schema/spec': 1.1.0
       eventsource-parser: 3.0.8
-      zod: 4.4.3
+      zod: 4.6.7
 
   '@ai-sdk/provider@3.0.10':
     dependencies:
@@ -12347,7 +12344,7 @@ snapshots:
     dependencies:
       moo: 0.5.3
 
-  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.4.3)':
+  '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.24)
       ajv: 8.20.0
@@ -12364,8 +12361,8 @@ snapshots:
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
       raw-body: 3.0.2
-      zod: 4.4.3
-      zod-to-json-schema: 3.25.1(zod@4.4.3)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.1(zod@4.6.7)
     optionalDependencies:
       '@cfworker/json-schema': 4.1.1
     transitivePeerDependencies:
@@ -14610,13 +14607,13 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  agents@0.12.0(@babel/core@7.29.0)(@babel/runtime@7.29.2)(@cloudflare/workers-types@5.20261217.1)(@x402/core@2.8.0)(@x402/evm@2.8.0(typescript@6.0.3))(ai@6.0.172(zod@4.4.3))(react@19.2.4)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(zod@4.4.3):
+  agents@0.12.0(@babel/core@7.29.0)(@babel/runtime@7.29.2)(@cloudflare/workers-types@5.20261217.1)(@x402/core@2.8.0)(@x402/evm@2.8.0(typescript@6.0.3))(ai@6.0.172(zod@4.6.7))(react@19.2.4)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))(zod@4.6.7):
     dependencies:
       '@babel/plugin-proposal-decorators': 7.29.0(@babel/core@7.29.0)
       '@cfworker/json-schema': 4.1.1
-      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.4.3)
+      '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.1)(zod@4.6.7)
       '@rolldown/plugin-babel': 0.2.3(@babel/core@7.29.0)(@babel/runtime@7.29.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.6.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.1))
-      ai: 6.0.172(zod@4.4.3)
+      ai: 6.0.172(zod@4.6.7)
       cron-schedule: 6.0.0
       mimetext: 3.0.28
       nanoid: 5.1.16
@@ -14624,7 +14621,7 @@ snapshots:
       partysocket: 1.1.18(react@19.2.4)
       react: 19.2.4
       yargs: 18.0.0
-      zod: 4.4.3
+      zod: 4.6.7
     optionalDependencies:
       '@x402/core': 2.8.0
       '@x402/evm': 2.8.0(typescript@6.0.3)
@@ -14637,13 +14634,13 @@ snapshots:
       - rolldown
       - supports-color
 
-  ai@6.0.172(zod@4.4.3):
+  ai@6.0.172(zod@4.6.7):
     dependencies:
-      '@ai-sdk/gateway': 3.0.107(zod@4.4.3)
+      '@ai-sdk/gateway': 3.0.107(zod@4.6.7)
       '@ai-sdk/provider': 3.0.10
-      '@ai-sdk/provider-utils': 4.0.25(zod@4.4.3)
+      '@ai-sdk/provider-utils': 4.0.25(zod@4.6.7)
       '@opentelemetry/api': 1.9.0
-      zod: 4.4.3
+      zod: 4.6.7
 
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
@@ -16104,7 +16101,7 @@ snapshots:
       tinyglobby: 0.2.16
       unbash: 3.0.0
       yaml: 2.9.1
-      zod: 4.4.3
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -18676,17 +18673,15 @@ snapshots:
       cookie: 1.1.1
       youch-core: 0.3.3
 
-  zod-openapi@5.4.6(zod@4.4.3):
+  zod-openapi@5.4.6(zod@4.6.7):
     dependencies:
-      zod: 4.4.3
+      zod: 4.6.7
 
-  zod-to-json-schema@3.25.1(zod@4.4.3):
+  zod-to-json-schema@3.25.1(zod@4.6.7):
     dependencies:
-      zod: 4.4.3
+      zod: 4.6.7
 
   zod@3.25.76: {}
-
-  zod@4.4.3: {}
 
   zod@4.6.6: {}
 
