@@ -75,16 +75,20 @@ export interface TestServerContext {
 // ---------------------------------------------------------------------------
 
 /**
- * Astro requires Node.js >= 22.12.0. Call from a `beforeAll` to fail the
+ * Astro requires Node.js >= 22.23.4. Call from a `beforeAll` to fail the
  * suite immediately when the environment is misconfigured rather than
  * silently skipping.
  */
 export function assertNodeVersion(): void {
-	const [major, minor] = process.versions.node.split(".").map(Number) as [number, number];
-	const ok = major! > 22 || (major === 22 && minor! >= 12);
+	const [major, minor, patch] = process.versions.node.split(".").map(Number) as [
+		number,
+		number,
+		number,
+	];
+	const ok = major > 22 || (major === 22 && (minor > 23 || (minor === 23 && patch >= 4)));
 	if (!ok) {
 		throw new Error(
-			`Integration tests require Node.js >= 22.12.0 (running ${process.versions.node}). ` +
+			`Integration tests require Node.js >= 22.23.4 (running ${process.versions.node}). ` +
 				`Update your Node version instead of skipping tests.`,
 		);
 	}
@@ -184,6 +188,8 @@ export async function createTestServer(options: TestServerOptions): Promise<Test
 		cwd: workDir,
 		env: {
 			...process.env,
+			// Astro does not attach its request handler when it runs under Vitest.
+			VITEST: undefined,
 			EMDASH_TEST_DB: `file:${dbPath}`,
 			EMDASH_TEST_UPLOADS: uploadsDir,
 			...options.env,

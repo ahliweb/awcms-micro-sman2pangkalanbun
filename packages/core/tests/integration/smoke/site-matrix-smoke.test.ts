@@ -187,6 +187,8 @@ async function bootSite(site: SiteCase): Promise<BootedServer> {
 		cwd: site.dir,
 		env: {
 			...process.env,
+			// Astro does not attach its request handler when it runs under Vitest.
+			VITEST: undefined,
 			CI: "true",
 		},
 		stdio: "pipe",
