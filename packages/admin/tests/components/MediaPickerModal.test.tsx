@@ -5,12 +5,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MediaPickerModal } from "../../src/components/MediaPickerModal";
 import { render } from "../utils/render.tsx";
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
-const UPLOAD_BUTTON_REGEX = /Upload/;
-
 vi.mock("../../src/lib/api", async () => {
 	const actual = await vi.importActual("../../src/lib/api");
 	return {
@@ -327,8 +321,9 @@ describe("MediaPickerModal", () => {
 	describe("upload", () => {
 		it("upload button and file input are present", async () => {
 			const screen = await renderModal();
+			// Exact name: the file input is exposed as a button too, named "Upload file".
 			await expect
-				.element(screen.getByRole("button", { name: UPLOAD_BUTTON_REGEX }))
+				.element(screen.getByRole("button", { name: "Upload", exact: true }))
 				.toBeInTheDocument();
 			await expect.element(screen.getByLabelText("Upload file")).toBeInTheDocument();
 		});
